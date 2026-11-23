@@ -1,0 +1,8 @@
+package Study_Brod.adts;
+
+public interface MyStack {
+    void push(String item);
+    String pop();
+    String peek();
+    boolean isEmpty();
+}
