@@ -27,6 +27,24 @@ public class StringQueue {
         first = first.next;
         return toReturn;
     }
+
+    String peek(){
+        return first.data;
+    }
+
+    int getSize() {
+        int sizeCounter = 1;
+        QueueLink helper = first;
+        if (helper == null) {
+            return 0;
+        }
+        while (helper.next != null) {
+            sizeCounter++;
+            helper = helper.next;
+        }
+        return sizeCounter;
+    }
+
 }
 class  QueueLink{
     String data;
