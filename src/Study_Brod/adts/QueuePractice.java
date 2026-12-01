@@ -5,19 +5,25 @@ public class QueuePractice {
         StringQueue roulette = new StringQueue();
 
         roulette.enqueue("Donald");
-        roulette.enqueue("Vladimir");
-        roulette.enqueue("Vladimir");
+        roulette.enqueue("Vladimir P");
+        roulette.enqueue("Vladimir Z");
         roulette.enqueue("Emanuel");
         roulette.enqueue("Alexandr");
         roulette.enqueue("Petr");
 
         String onTurn;
-        while (roulette.getSize()>0){
+        while (roulette.getSize()>1){
             onTurn = roulette.dequeue();
 
             if (Math.random()>0.16666666667){
                 roulette.enqueue(onTurn);
+                System.out.println(onTurn+" alive");
+            }
+            else {
+                System.out.println(onTurn+" died");
             }
         }
+        System.out.println("Winer: "+roulette.first.data);
+
     }
 }
