@@ -74,12 +74,14 @@ public class Hospital {
                 }
                 default:{
                     doctors.add(new CardicSurgeon(token[0]));
+                    for (int i = 2; i < token.length; i++) {
+                        if (token[i].equals("C")) heartOparations ++;
+                    }
                     break;
                 }
             }
             for (int i = 2; i < token.length; i++) {
                 penalty += validateJob(doctors.getLast(), token[i]);
-                if (token[i].equals("C")) heartOparations ++;
             }
 
         }
