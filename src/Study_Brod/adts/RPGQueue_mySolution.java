@@ -33,7 +33,7 @@ class Character {
     }
 }
 
-public class RPGQueue {
+public class RPGQueue_mySolution {
     public static void main(String[] args) {
         Queue<Character> team1 = new LinkedList<>();
         Queue<Character> team2 = new LinkedList<>();
