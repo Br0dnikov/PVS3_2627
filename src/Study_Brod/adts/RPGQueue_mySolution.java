@@ -54,19 +54,22 @@ public class RPGQueue_mySolution {
         //dokud v obou tymech nekdo jo, bojuje se, nez jeden tym je prazdny
         while (!team1.isEmpty() && !team2.isEmpty()) {
             //Smycka souboje
-            Character CurrentPlayerTeam1 = team1.poll();
-            Character CurrentPlayerTeam2 = team2.poll();
+            Character currentPlayerTeam1 = team1.poll();
+            Character currentPlayerTeam2 = team2.poll();
 
-            while(CurrentPlayerTeam1.health>0 && CurrentPlayerTeam2.health>0){
-                CurrentPlayerTeam1.attack(CurrentPlayerTeam2);
-                CurrentPlayerTeam2.attack(CurrentPlayerTeam1);
+            while(currentPlayerTeam1.isAlive() && currentPlayerTeam2.isAlive()){
+                currentPlayerTeam1.attack(currentPlayerTeam2);
+                if(currentPlayerTeam1.isAlive()) currentPlayerTeam2.attack(currentPlayerTeam1);
             }
 
-            if (CurrentPlayerTeam1.isAlive()){
-                team1.add(CurrentPlayerTeam1);
+            if (currentPlayerTeam1.isAlive()){
+                System.out.println(currentPlayerTeam2.name + "is defeated");
+                team1.add(currentPlayerTeam1);
             }
-
-            else team2.add(CurrentPlayerTeam2);
+            else {
+                System.out.println(currentPlayerTeam1.name + "is defeated");
+                team2.add(currentPlayerTeam2);
+            };
 
             System.out.println("Team 1: " + team1);
             System.out.println("Team 2: " + team2);
